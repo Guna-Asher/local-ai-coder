@@ -1,0 +1,17 @@
+{
+  "chunks": {
+    "e5775b211323e52c782313d8798b0734": {
+      "content": "def calculate_fibonacci(n):\n    \"\"\"Calculate the nth Fibonacci number recursively.\"\"\"\n    if n <= 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        return calculate_fibonacci(n-1) + calculate_fibonacci(n-2)\n\ndef calculate_factorial(n):\n    \"\"\"Calculate factorial of n.\"\"\"\n    if n == 0:\n        return 1\n    else:\n        return n * calculate_factorial(n-1)\n\nclass MathUtils:\n    \"\"\"A collection of mathematical utilities.\"\"\"\n    \n    @staticmethod\n    def add_numbers(a, b):\n        return a + b\n    \n    @staticmethod\n    def multiply_numbers(a, b):\n        return a * b\n",
+      "file_path": "/tmp/test_project/example.py",
+      "line_start": 1,
+      "line_end": 27,
+      "language": "python"
+    }
+  },
+  "files": {
+    "/tmp/test_project/example.py": [
+      "e5775b211323e52c782313d8798b0734",
+      "e5775b211323e52c782313d8798b0734"
+    ]
+  }
+}

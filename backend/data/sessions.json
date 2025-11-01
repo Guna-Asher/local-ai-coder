@@ -1,0 +1,102 @@
+{
+  "8f89549c-9c52-4406-8010-565a54b55ff3": {
+    "id": "8f89549c-9c52-4406-8010-565a54b55ff3",
+    "name": "Write a Simple mathematical c program",
+    "created_at": "2025-11-13T16:37:45.038250",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a Simple mathematical c program",
+        "timestamp": "2025-11-13T18:34:22.734689"
+      },
+      {
+        "role": "assistant",
+        "content": "It appears that you've shared Python code instead of C code. If you need help with converting this Python code into C, I can provide an example for you. However, if your question is about writing a simple mathematical program in C, here it is:\n\n```c\n#include <stdio.h>\n\n// Function to calculate factorial\nint factorial(int n) {\n    int result = 1;\n    for (int i = n; i > 0; i--) {\n        result *= i;\n    }\n    return result;\n}\n\n// Main function\nint main() {\n    int number, fact;\n    \n    printf(\"Enter a positive integer: \");\n    scanf(\"%d\", &number);\n    \n    // Call factorial function and store the returned value in 'fact' variable\n    fact = factorial(number);\n    \n    printf(\"Factorial of %d = %d\\n\", number, fact);\n    \n    return <\uff5cbegin\u2581of\u2581sentence\uff5c>0;\n}\n```\nThis program will calculate the factorial of a given number. The `factorial` function is defined to calculate the factorial by iterating from the input number down to 1 and multiplying each iteration's value into a result variable, which starts at 1 (since 1 is the multiplicative identity).\n",
+        "timestamp": "2025-11-13T18:34:29.919352"
+      },
+      {
+        "role": "user",
+        "content": "Write a Simple mathematical c program",
+        "timestamp": "2025-11-13T18:35:13.922793"
+      },
+      {
+        "role": "assistant",
+        "content": "Sure, here's a simple C program that performs basic arithmetic operations like addition, subtraction, multiplication and division. This program will take two numbers as input from the user and perform an operation based on the choice of the user.\n\n```c\n#include <stdio.h>\n\nint main() {\n    int num1, num2;\n    char operator;\n    \n    printf(\"Enter first number: \");\n    scanf(\"%d\", &num1);\n    \n    printf(\"Enter an operator (+,-,*,/): \");\n    scanf(\" %c\", &operator);  // Note the space before %c to consume newline character left in buffer by previous input.\n    \n    printf(\"Enter second number: \");\n    scanf(\"%d\", &num2);\n    \n    switch(operator) {\n        case '+':\n            printf(\"Result: %d\\n\", num1 + num2);\n            break;\n        case '-':\n            printf(\"Result: %d\\n\", num1 - num2);\n            break;\n        case '*':\n            printf(\"Result: %d\\n\", num1 * num2);\n            break;\n        case '/':\n            if(num2 != 0) {  // Check for division by zero.\n                printf(\"Result: %f\\n\", (float)num1 / (float)num2);\n            } else {\n                printf(\"Error! Division by zero is not allowed.\\n\");\n           <\uff5cbegin\u2581of\u2581sentence\uff5c>}\n    return 0;\n}\n```\nThis program uses a `switch` statement to handle different operations based on the user's input. It also includes error checking for division by zero, which isn't mathematically valid but can cause problems in other contexts. The result of each operation is then printed out. Note that division results are cast to float before printing so we get a decimal point in our output.\n",
+        "timestamp": "2025-11-13T18:35:21.313774"
+      }
+    ],
+    "project_context": null
+  },
+  "40fd31b2-3394-4916-bd7a-ea6420c639fc": {
+    "id": "40fd31b2-3394-4916-bd7a-ea6420c639fc",
+    "name": "Write a Python function to calculate fibonacci num...",
+    "created_at": "2025-11-13T17:28:53.595958",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a Python function to calculate fibonacci numbers.",
+        "timestamp": "2025-11-13T17:28:53.620275"
+      },
+      {
+        "role": "assistant",
+        "content": "Sure, here is a simple recursive python function for calculating Fibonacci numbers:\n\n```python\ndef fib(n):\n    if n <= 0:\n        return \"Input should be positive integer\"\n    elif n == 1:\n        return 0\n    elif n == 2:\n        return 1\n    else:\n        return fib(n-1) + fib(n-2)\n```\nThis function works by recursively calling itself to calculate the Fibonacci sequence. The base cases are when `n` is 1 or 2, at which point it returns 0 and 1 respectively (the first two numbers in the Fibonacci sequence). For larger values of `n`, it adds together the two previous Fibonacci numbers.\n\nHowever, this function has an exponential time complexity due to its recursive nature. It can be improved by using dynamic programming techniques or memoization to store previously calculated results and avoid redundant calculations:\n\n```python\ndef fib(n):\n    if n <= 0:\n        return \"Input should be positive integer\"\n    dp = [0, 1] + [0]*(n-2)\n    for i in range(2, n+1):\n        dp[i] = dp[i-1] + dp[i-2]\n    return dp[-1]\n```\nThis version of the function uses a list `dp` to store previously calculated Fibonacci numbers. It starts by initializing the first two elements (0 and 1) in the list, then iteratively calculates each subsequent number as the sum of the previous two. The result is returned at the end of the function.\n",
+        "timestamp": "2025-11-13T17:29:02.164588"
+      }
+    ],
+    "project_context": null
+  },
+  "df4a2802-e56e-4b28-a32a-4f35b9aa89c3": {
+    "id": "df4a2802-e56e-4b28-a32a-4f35b9aa89c3",
+    "name": "How is fibonacci calculated in the codebase?",
+    "created_at": "2025-11-13T17:54:00.963181",
+    "messages": [
+      {
+        "role": "user",
+        "content": "How is fibonacci calculated in the codebase?",
+        "timestamp": "2025-11-13T17:54:00.988557"
+      },
+      {
+        "role": "assistant",
+        "content": "The Fibonacci sequence is calculated using recursion in the `calculate_fibonacci` function. The base cases are when n=0 and n=1, where it returns 0 and 1 respectively. For all other values of n, it calls itself twice with arguments (n-1) and (n-2), adds these two results together to get the nth Fibonacci number.\n\nHere's a breakdown:\n\n- If `n` is 0 or less, it returns 0 because there are no negative indices for the Fibonacci sequence.\n- If `n` is 1, it returns 1 because the first Fibonacci number is 1 (not 0).\n- For all other values of `n`, it calls itself twice with arguments (n-1) and (n-2), adds these two results together to get the nth Fibonacci number. This process repeats until it reaches a base case.\n",
+        "timestamp": "2025-11-13T17:54:07.075883"
+      }
+    ],
+    "project_context": null
+  },
+  "da84e44e-fabf-41a1-960d-de2e9f6f89a1": {
+    "id": "da84e44e-fabf-41a1-960d-de2e9f6f89a1",
+    "name": "How is fibonacci calculated in the codebase?",
+    "created_at": "2025-11-13T17:55:20.588611",
+    "messages": [
+      {
+        "role": "user",
+        "content": "How is fibonacci calculated in the codebase?",
+        "timestamp": "2025-11-13T17:55:20.611969"
+      },
+      {
+        "role": "assistant",
+        "content": "The Fibonacci sequence is calculated in the `calculate_fibonacci` function of your codebase using recursion. This means that it calls itself with a smaller argument each time, until it reaches a base case (n=0 or n=1). \n\nHere's how it works:\n\n- If `n` is less than or equal to 0, the function returns 0.\n- If `n` equals 1, the function returns 1. This is the second number in the Fibonacci sequence.\n- For any other value of `n`, the function calls itself twice with arguments (n-1) and (n-2). The result of these two recursive calls are then added together to give the nth Fibonacci number. \n\nSo if you call `calculate_fibonacci(5)` for example, it would return:\n```python\ncalculate_fibonacci(5)\n= calculate_fibonacci(4) + calculate_fibonacci(3)\n= (calculate_fibonacci(3) + calculate_fibonacci(2)) + (calculate_fibonacci(2) + calculate<\uff5cbegin\u2581of\u2581sentence\uff5c>calculate_fibonacci(1)",
+        "timestamp": "2025-11-13T17:55:25.635710"
+      }
+    ],
+    "project_context": null
+  },
+  "fd857091-7483-49de-82a6-968499352089": {
+    "id": "fd857091-7483-49de-82a6-968499352089",
+    "name": "import { useState, useEffect, useRef } from 'react...",
+    "created_at": "2025-11-13T18:44:52.941618",
+    "messages": [
+      {
+        "role": "user",
+        "content": "import { useState, useEffect, useRef } from 'react'\nimport axios from 'axios'\n\nconst API_BASE = 'http://localhost:8000'\n\nexport default function Chat() {\n  const [sessions, setSessions] = useState([])\n  const [currentSession, setCurrentSession] = useState(null)\n  const [messages, setMessages] = useState([])\n  const [inputMessage, setInputMessage] = useState('')\n  const [isLoading, setIsLoading] = useState(false)\n  const [useRAG, setUseRAG] = useState(true)\n  const messagesEndRef = useRef(null)\n\n  // Load sessions on component mount\n  useEffect(() => {\n    loadSessions()\n  }, [])\n\n  // Scroll to bottom when messages change\n  useEffect(() => {\n    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })\n  }, [messages])\n\n  const loadSessions = async () => {\n    try {\n      const response = await axios.get(`${API_BASE}/sessions`)\n      setSessions(response.data)\n      if (response.data.length > 0 && !currentSession) {\n        setCurrentSession(response.data[0])\n        loadMessages(response.data[0].id)\n      }\n    } catch (error) {\n      console.error('Error loading sessions:', error)\n    }\n  }\n\n  const loadMessages = async (sessionId) => {\n    try {\n      const response = await axios.get(`${API_BASE}/sessions/${sessionId}`)\n      setMessages(response.data.messages || [])\n    } catch (error) {\n      console.error('Error loading messages:', error)\n    }\n  }\n\n  const createNewSession = async () => {\n    try {\n      const response = await axios.post(`${API_BASE}/sessions`, null, {\n        params: { name: 'New Chat' }\n      })\n      setSessions(prev => [response.data, ...prev])\n      setCurrentSession(response.data)\n      setMessages([])\n    } catch (error) {\n      console.error('Error creating session:', error)\n    }\n  }\n\n  const sendMessage = async () => {\n    if (!inputMessage.trim() || !currentSession || isLoading) return\n\n    const userMessage = inputMessage\n    setInputMessage('')\n    setIsLoading(true)\n\n    // Add user message immediately\n    const newUserMessage = {\n      role: 'user',\n      content: userMessage,\n      timestamp: new Date().toISOString()\n    }\n    setMessages(prev => [...prev, newUserMessage])\n\n    try {\n      const response = await axios.post(`${API_BASE}/chat`, {\n        message: userMessage,\n        session_id: currentSession.id,\n        use_rag: useRAG,\n        rag_n_results: 3\n      })\n\n      // Add assistant response\n      const assistantMessage = {\n        role: 'assistant',\n        content: response.data.response,\n        timestamp: new Date().toISOString(),\n        context_used: response.data.context_used\n      }\n      setMessages(prev => [...prev, assistantMessage])\n\n      // Refresh sessions to update the session name\n      loadSessions()\n    } catch (error) {\n      console.error('Error sending message:', error)\n      const errorMessage = {\n        role: 'assistant',\n        content: 'Error: Failed to get response from server',\n        timestamp: new Date().toISOString()\n      }\n      setMessages(prev => [...prev, errorMessage])\n    } finally {\n      setIsLoading(false)\n    }\n  }\n\n  const handleKeyPress = (e) => {\n    if (e.key === 'Enter' && !e.shiftKey) {\n      e.preventDefault()\n      sendMessage()\n    }\n  }\n\n  const selectSession = (session) => {\n    setCurrentSession(session)\n    loadMessages(session.id)\n  }\n\n  const formatCode = (content) => {\n    const codeBlockRegex = /```(\\w+)?\\n([\\s\\S]*?)```/g\n    return content.split('\\n').map((line, index) => {\n      if (line.match(codeBlockRegex)) {\n        return line.replace(codeBlockRegex, (match, lang, code) => {\n          return `<pre><code class=\"language-${lang || 'text'}\">${code.trim()}</code></pre>`\n        })\n      }\n      return line\n    }).join('\\n')\n  }\n\n  return (\n    <div className=\"chat-container\">\n      <div className=\"sidebar\">\n        <button\n          onClick={createNewSession}\n          className=\"new-chat-btn\"\n        >\n          + New Chat\n        </button>\n\n        <div className=\"session-list\">\n          <h3>Chat Sessions</h3>\n          {sessions.map(session => (\n            <div\n              key={session.id}\n              className={`session-item ${currentSession?.id === session.id ? 'active' : ''}`}\n              onClick={() => selectSession(session)}\n            >\n              <div className=\"title\">\n                {session.name}\n              </div>\n              <div className=\"date\">\n                {new Date(session.created_at).toLocaleDateString()}\n              </div>\n            </div>\n          ))}\n        </div>\n      </div>\n\n      <div className=\"main-content\">\n        <div className=\"header\">\n          <h1>Local AI Coder</h1>\n        </div>\n\n        <div className=\"chat-messages\">\n          {messages.length === 0 ? (\n            <div className=\"welcome-message\">\n              <h2>Welcome to Local AI Coder</h2>\n              <p>Start a conversation with your AI coding assistant</p>\n            </div>\n          ) : (\n            messages.map((message, index) => (\n              <div key={index} className={`message ${message.role}`}>\n                <div className=\"role\">\n                  {message.role === 'user' ? 'You' : 'Assistant'}\n                </div>\n                <div\n                  dangerouslySetInnerHTML={{\n                    __html: formatCode(message.content).replace(/\\n/g, '<br/>')\n                  }}\n                />\n                {message.context_used && (\n                  <div className=\"context-info\">\n                    <strong>Context used:</strong> {message.context_used.join(', ')}\n                  </div>\n                )}\n              </div>\n            ))\n          )}\n          {isLoading && (\n            <div className=\"message assistant thinking\">\n              <div className=\"role\">Assistant</div>\n              <div>Thinking...</div>\n            </div>\n          )}\n          <div ref={messagesEndRef} />\n        </div>\n\n        <div className=\"input-area\">\n          <div className=\"rag-controls\">\n            <label>\n              <input\n                type=\"checkbox\"\n                checked={useRAG}\n                onChange={(e) => setUseRAG(e.target.checked)}\n              />\n              Use Code Context (RAG)\n            </label>\n          </div>\n          <textarea\n            value={inputMessage}\n            onChange={(e) => setInputMessage(e.target.value)}\n            onKeyPress={handleKeyPress}\n            placeholder=\"Ask about your codebase or request code help...\"\n            disabled={isLoading}\n          />\n          <button\n            onClick={sendMessage}\n            disabled={isLoading || !inputMessage.trim()}\n          >\n            {isLoading ? 'Sending...' : 'Send'}\n          </button>\n        </div>\n      </div>\n    </div>\n  )\n}..what is this code about",
+        "timestamp": "2025-11-13T18:45:19.244495"
+      },
+      {
+        "role": "assistant",
+        "content": "This React component represents a chat application with an AI coding assistant. It allows users to create new sessions, select existing ones, and send messages. The messages are fetched from the server using HTTP requests (GET for loading sessions and messages, POST for sending messages). \n\nThe main features of this app include:\n1. Loading and displaying chat sessions from a local server.\n2. Scrolling to bottom when new messages arrive.\n3. Creating new chat sessions by making an API request to the server.\n4. Sending user messages and receiving assistant responses, with error handling for failed requests.\n5. Handling of code blocks in messages (converting them into HTML format).\n6. Option to use RAG (Relation Analysis Graph) context while sending a message to the AI coding assistant. \n\nThe component uses React hooks like `useState` and `useEffect` for state management and side effects handling, and `useRef` for referencing DOM elements. The HTTP requests are handled by Axios library.\n",
+        "timestamp": "2025-11-13T18:45:27.698562"
+      }
+    ],
+    "project_context": null
+  }
+}
